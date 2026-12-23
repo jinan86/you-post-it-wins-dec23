@@ -50,6 +50,11 @@ def validate(line: str) -> str:
         raise ValueError("entry must end on the payoff")
     if len(line.split()) > 16:
         raise ValueError("entry is too wordy for a tagline")
+    # Two short sentences, one per half of the parallel: the setup
+    # must not swallow the payoff, so each half stays under 40 chars.
+    halves = line.split(". ")
+    if len(halves) != 2 or any(len(half) > 40 for half in halves):
+        raise ValueError("entry must keep its two balanced halves")
     line.encode("utf-8")  # must be encodable as UTF-8
     return line
 
